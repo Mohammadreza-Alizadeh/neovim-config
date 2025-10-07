@@ -383,7 +383,7 @@ require('lazy').setup({
       { 'nvim-telescope/telescope-ui-select.nvim' },
 
       -- Useful for getting pretty icons, but requires a Nerd Font.
-      { 'nvim-tree/nvim-web-devicons', enabled = vim.g.have_nerd_font },
+      -- { 'nvim-tree/nvim-web-devicons', enabled = vim.g.have_nerd_font },
     },
     config = function()
       -- Telescope is a fuzzy finder that comes with a lot of different things that
@@ -1209,16 +1209,16 @@ require('neo-tree').setup {
   filesystem = {
     filtered_items = {
       visible = false, -- when true, they will just be displayed differently than normal items
-      hide_dotfiles = true,
-      hide_gitignored = true,
-      hide_ignored = true, -- hide files that are ignored by other gitignore-like files
+      hide_dotfiles = false,
+      hide_gitignored = false,
+      hide_ignored = false, -- hide files that are ignored by other gitignore-like files
       -- other gitignore-like files, in descending order of precedence.
       ignore_files = {
         '.neotreeignore',
         '.ignore',
         -- ".rgignore"
       },
-      hide_hidden = true, -- only works on Windows for hidden files/directories
+      -- hide_hidden = true, -- only works on Windows for hidden files/directories
       hide_by_name = {
         --"node_modules"
       },
@@ -1308,7 +1308,7 @@ require('neo-tree').setup {
   },
   buffers = {
     follow_current_file = {
-      enabled = true, -- This will find and focus the file in the active buffer every time
+      enabled = false, -- This will find and focus the file in the active buffer every time
       --              -- the current file is changed while the tree is open.
       leave_dirs_open = false, -- `false` closes auto expanded dirs, such as with `:Neotree reveal`
     },
