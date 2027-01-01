@@ -196,6 +196,31 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 -- vim.keymap.set('n', '<leader>e', ':Explore<CR>', { noremap = true })
 -- vim.keymap.set('n', '<leader>e', ':w !sudo tee %', { noremap = true })
 
+-- [[ Treesitter & Neovim 0.11+ compatibility polyfills ]]
+vim.F = vim.F or {}
+if not vim.F.if_nil then
+  vim.F.if_nil = function(val, default)
+    if val == nil then
+      return default
+    end
+    return val
+  end
+end
+
+if vim.treesitter then
+  if vim.treesitter.language and not vim.treesitter.language.ft_to_lang then
+    vim.treesitter.language.ft_to_lang = vim.treesitter.language.get_lang
+  end
+  if not vim.treesitter.ft_to_lang then
+    vim.treesitter.ft_to_lang = function(ft)
+      if vim.treesitter.language and vim.treesitter.language.get_lang then
+        return vim.treesitter.language.get_lang(ft)
+      end
+      return ft
+    end
+  end
+end
+
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 
@@ -364,7 +389,6 @@ require('lazy').setup({
   { -- Fuzzy Finder (files, lsp, etc)
     'nvim-telescope/telescope.nvim',
     event = 'VimEnter',
-    branch = '0.1.x',
     dependencies = {
       'nvim-lua/plenary.nvim',
       { -- If encountering errors, see telescope-fzf-native README for installation instructions
